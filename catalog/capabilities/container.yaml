@@ -13,4 +13,7 @@ spec:
   rpm_payload: true
   packages:
     - podman
+    - podman-docker
+    - buildah
+    - skopeo
   description: "Container runtime and management tooling"

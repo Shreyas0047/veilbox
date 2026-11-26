@@ -21,10 +21,10 @@ func TestCatalogAllObjectsLoaded(t *testing.T) {
 		}
 	}
 
-	if len(c.Capabilities) != 5 {
-		t.Fatalf("expected 5 capabilities, got %d", len(c.Capabilities))
+	if len(c.Capabilities) != 8 {
+		t.Fatalf("expected 8 capabilities, got %d", len(c.Capabilities))
 	}
-	for _, name := range []string{"terminal", "editor", "git", "container", "cloud"} {
+	for _, name := range []string{"terminal", "editor", "git", "container", "cloud", "kubernetes", "iac", "observability"} {
 		if _, ok := c.Capabilities[name]; !ok {
 			t.Errorf("missing capability %q", name)
 		}

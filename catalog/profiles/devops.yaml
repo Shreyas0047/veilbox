@@ -11,6 +11,9 @@ spec:
     - git
     - container
     - cloud
+    - kubernetes
+    - iac
+    - observability
   optional_capabilities: []
   workspace_preferences:
     terminal: foot

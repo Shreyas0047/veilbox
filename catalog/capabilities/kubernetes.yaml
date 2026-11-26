@@ -1,0 +1,18 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: kubernetes
+  display_name: "Kubernetes"
+  domain: CloudNative
+  tier: implemented
+spec:
+  provides:
+    - kubernetes
+  requires:
+    - container
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - kubernetes-client
+    - helm
+  description: "Kubernetes orchestration CLI tooling (kubectl, helm)"

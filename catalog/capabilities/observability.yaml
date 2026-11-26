@@ -1,0 +1,20 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: observability
+  display_name: "Observability & Debugging"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - observability
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - btop
+    - jq
+    - yq
+    - ripgrep
+    - fzf
+  description: "System performance monitoring, log inspection, and troubleshooting utilities"

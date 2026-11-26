@@ -27,6 +27,9 @@ const (
 	TokenGit                = "git"
 	TokenContainer          = "container"
 	TokenCloud              = "cloud"
+	TokenKubernetes         = "kubernetes"
+	TokenIaC                = "iac"
+	TokenObservability      = "observability"
 	TokenDesktopEnvironment = "desktop-environment"
 	TokenCompositorWayland  = "compositor-wayland"
 	TokenTilingCompositor   = "tiling-compositor"
@@ -44,6 +47,9 @@ var registry = map[string]TokenCategory{
 	TokenGit:                CategoryCapability,
 	TokenContainer:          CategoryCapability,
 	TokenCloud:              CategoryCapability,
+	TokenKubernetes:         CategoryCapability,
+	TokenIaC:                CategoryCapability,
+	TokenObservability:      CategoryCapability,
 	TokenDesktopEnvironment: CategoryDesktop,
 	TokenCompositorWayland:  CategoryCompositor,
 	TokenTilingCompositor:   CategoryCompositor,

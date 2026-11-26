@@ -1,0 +1,17 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: iac
+  display_name: "Infrastructure as Code"
+  domain: Automation
+  tier: implemented
+spec:
+  provides:
+    - iac
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - ansible
+    - opentofu
+  description: "Infrastructure provisioning and configuration management (ansible, opentofu)"

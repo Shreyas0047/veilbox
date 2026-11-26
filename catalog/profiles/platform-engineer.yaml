@@ -10,8 +10,11 @@ spec:
     - git
     - container
     - cloud
+    - kubernetes
+    - iac
   optional_capabilities:
     - editor
+    - observability
   workspace_preferences:
     terminal: foot
     editor: neovim

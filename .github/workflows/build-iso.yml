@@ -1,0 +1,52 @@
+name: Build DevOps ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v3.*'
+
+jobs:
+  build-iso:
+    name: Build Fedora DevOps Live ISO
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          check-latest: true
+
+      - name: Build Veilbox binary
+        run: make build
+
+      - name: Run ISO build in Fedora container
+        run: |
+          docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/veilbox:z" \
+            -v "$GITHUB_WORKSPACE/output:/output:z" \
+            registry.fedoraproject.org/fedora:41 \
+            bash -c "
+              dnf install -y lorax livemedia-creator && \
+              livemedia-creator \
+                --make-iso \
+                --no-virt \
+                --ks=/veilbox/kickstart/veilbox-devops.ks \
+                --resultdir=/output \
+                --project='Veilbox DevOps' \
+                --releasever=41 \
+                --volid='Veilbox-DevOps-3'
+            "
+
+      - name: Upload ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veilbox-devops-iso
+          path: output/*.iso
+          retention-days: 14

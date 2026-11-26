@@ -1,0 +1,40 @@
+# Veilbox DevOps Starship Prompt Configuration
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$kubernetes\
+$aws\
+$cmd_duration\
+$line_break\
+$character"""
+
+[directory]
+style = "bold cyan"
+truncation_length = 4
+
+[git_branch]
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold red"
+
+[kubernetes]
+symbol = "☸ "
+format = 'on [$symbol$context(\($namespace\))]($style) '
+style = "bold blue"
+disabled = false
+
+[aws]
+symbol = "☁️ "
+format = 'on [$symbol($profile)(\($region\))]($style) '
+style = "bold yellow"
+disabled = false
+
+[character]
+success_symbol = "[❯](bold #00d4aa)"
+error_symbol = "[❯](bold red)"

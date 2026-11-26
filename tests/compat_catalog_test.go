@@ -27,14 +27,13 @@ func TestCatalogCompatDeclarationValid(t *testing.T) {
 		t.Fatalf("committed catalog failed compat declaration validation: %v", err)
 	}
 	comps := c.ToComponents()
-	if len(comps) != 7 {
-		t.Fatalf("expected 7 compat components (5 caps + 2 envs), got %d", len(comps))
+	if len(comps) != 10 {
+		t.Fatalf("expected 10 compat components (8 caps + 2 envs), got %d", len(comps))
 	}
 }
 
-// TestCatalogFullSelectedSetValid: selecting one environment plus all five
-// capabilities (a realistic target configuration) passes compatibility
-// validation as a preflight.
+// TestCatalogFullSelectedSetValid: selecting one environment plus all capabilities
+// (a realistic target configuration) passes compatibility validation as a preflight.
 func TestCatalogFullSelectedSetValid(t *testing.T) {
 	c := loadCommittedCatalog(t)
 	comps := c.ToComponents()
@@ -46,6 +45,9 @@ func TestCatalogFullSelectedSetValid(t *testing.T) {
 		lookupComp(t, comps, "git"),
 		lookupComp(t, comps, "container"),
 		lookupComp(t, comps, "cloud"),
+		lookupComp(t, comps, "kubernetes"),
+		lookupComp(t, comps, "iac"),
+		lookupComp(t, comps, "observability"),
 	}
 
 	rep, ie := compat.Validate(compat.Input{Selected: selected})
