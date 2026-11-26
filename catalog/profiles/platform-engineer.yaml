@@ -1,0 +1,18 @@
+schema_version: 1
+kind: profile
+metadata:
+  name: platform-engineer
+  display_name: "Platform Engineer"
+  description: "Engineer focused on building and maintaining internal developer platforms"
+spec:
+  recommended_capabilities:
+    - terminal
+    - git
+    - container
+    - cloud
+  optional_capabilities:
+    - editor
+  workspace_preferences:
+    terminal: foot
+    editor: neovim
+    shell: bash

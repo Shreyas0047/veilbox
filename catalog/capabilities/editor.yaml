@@ -1,0 +1,16 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: editor
+  display_name: "Editor"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - editor
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - neovim
+  description: "A source code editor and editing tooling"

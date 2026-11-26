@@ -1,0 +1,29 @@
+schema_version: 1
+kind: environment
+metadata:
+  name: niri-desktop
+  display_name: "Niri Scrollable Tiling Desktop"
+  description: "Niri compositor with Noctalia shell, Mako notifications, and Fuzzel launcher"
+spec:
+  compositor: niri
+  shell: noctalia
+  session_file: niri.desktop
+  rpm_name: veilbox-experience-niri-desktop
+  packages:
+    - veilbox-experience-niri-desktop
+  provides:
+    - desktop-environment
+    - compositor-wayland
+    - tiling-compositor
+    - notification-daemon
+    - launcher
+  requires:
+    - terminal
+  conflicts: []
+  slots:
+    compositor: niri
+    shell: noctalia
+    notification: mako
+    launcher: fuzzel
+  identity_assets:
+    wallpaper: /usr/share/veilbox/identity/niri-desktop/wallpaper.png

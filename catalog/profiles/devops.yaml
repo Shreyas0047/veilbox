@@ -1,0 +1,18 @@
+schema_version: 1
+kind: profile
+metadata:
+  name: devops
+  display_name: "DevOps"
+  description: "Engineer focused on delivery pipelines, automation, and operations tooling"
+spec:
+  recommended_capabilities:
+    - terminal
+    - editor
+    - git
+    - container
+    - cloud
+  optional_capabilities: []
+  workspace_preferences:
+    terminal: foot
+    editor: neovim
+    shell: bash

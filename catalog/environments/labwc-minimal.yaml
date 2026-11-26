@@ -1,0 +1,26 @@
+schema_version: 1
+kind: environment
+metadata:
+  name: labwc-minimal
+  display_name: "Labwc Minimal"
+  description: "Minimal stacking Wayland desktop built on labwc with swaybg wallpaper"
+spec:
+  compositor: labwc
+  shell: labwc
+  session_file: labwc.desktop
+  rpm_name: veilbox-experience-labwc-minimal
+  packages:
+    - veilbox-experience-labwc-minimal
+  provides:
+    - desktop-environment
+    - compositor-wayland
+    - stacking-compositor
+  requires:
+    - terminal
+  conflicts: []
+  slots:
+    compositor: labwc
+    shell: labwc
+    wallpaper: swaybg
+  identity_assets:
+    wallpaper: /usr/share/veilbox/identity/labwc-minimal/wallpaper.png

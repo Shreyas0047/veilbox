@@ -1,0 +1,18 @@
+schema_version: 1
+kind: profile
+metadata:
+  name: developer
+  display_name: "Developer"
+  description: "General-purpose software development workstation"
+spec:
+  recommended_capabilities:
+    - terminal
+    - editor
+    - git
+    - container
+  optional_capabilities:
+    - cloud
+  workspace_preferences:
+    terminal: foot
+    editor: neovim
+    shell: bash

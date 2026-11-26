@@ -1,0 +1,16 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: terminal
+  display_name: "Terminal"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - terminal
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - foot
+  description: "A modern terminal emulator and related terminal tooling"

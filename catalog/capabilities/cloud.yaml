@@ -1,0 +1,14 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: cloud
+  display_name: "Cloud"
+  domain: Cloud
+  tier: planned
+spec:
+  provides:
+    - cloud
+  requires: []
+  conflicts: []
+  rpm_payload: false
+  description: "Cloud provider CLIs and authentication tooling (PLANNED)"

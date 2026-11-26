@@ -29,16 +29,25 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure live-build
-        run: ./auto/config
+        run: |
+          if [ -d "archive/v2" ]; then
+            cd archive/v2 && ./auto/config
+          else
+            ./auto/config
+          fi
 
       - name: Build ISO
         run: |
-          lb build 2>&1 | tee build.log
-
-      - name: Copy ISO
-        run: |
-          mkdir -p output
-          cp live-image-amd64.hybrid.iso output/veilbox-2.0-amd64.iso 2>/dev/null || true
+          if [ -d "archive/v2" ]; then
+            cd archive/v2 && lb build 2>&1 | tee build.log
+            mkdir -p ../../output
+            cp live-image-amd64.hybrid.iso ../../output/veilbox-2.0-amd64.iso 2>/dev/null || true
+            cp build.log ../../build.log 2>/dev/null || true
+          else
+            lb build 2>&1 | tee build.log
+            mkdir -p output
+            cp live-image-amd64.hybrid.iso output/veilbox-2.0-amd64.iso 2>/dev/null || true
+          fi
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4

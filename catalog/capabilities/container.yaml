@@ -1,0 +1,16 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: container
+  display_name: "Container"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - container
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - podman
+  description: "Container runtime and management tooling"
