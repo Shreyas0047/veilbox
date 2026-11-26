@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img alt="Veilbox Linux — Build. Boot. Ship anywhere." src="./readme-hero.svg" width="100%">
+  <img alt="Veilbox Linux — Build. Boot. Ship anywhere." src="./readme.svg" width="100%">
 
   <h1>Veilbox</h1>
 
