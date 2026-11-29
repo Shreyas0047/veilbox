@@ -1,0 +1,98 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "spacing": 8,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": [
+        "niri/workspaces",
+        "niri/window"
+    ],
+    "modules-center": [
+        "custom/k8s",
+        "custom/podman"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "network",
+        "clock",
+        "tray"
+    ],
+
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "focused": "●",
+            "default": "○"
+        }
+    },
+
+    "niri/window": {
+        "format": "{}",
+        "max-length": 40,
+        "rewrite": {
+            "(.*) — foot": " $1",
+            "(.*) — Neovim": " $1"
+        }
+    },
+
+    "custom/k8s": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/k8s-status.sh",
+        "interval": 5,
+        "on-click": "foot -e kubectx"
+    },
+
+    "custom/podman": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/waybar/scripts/podman-status.sh",
+        "interval": 5,
+        "on-click": "foot -e btop"
+    },
+
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true,
+        "interval": 3
+    },
+
+    "memory": {
+        "format": " {}%",
+        "tooltip": true,
+        "interval": 3
+    },
+
+    "network": {
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": "󰈀 {ipaddr}",
+        "format-disconnected": "󰤮 Offline",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "interval": 5
+    },
+
+    "clock": {
+        "format": " {:%H:%M}",
+        "format-alt": " {:%Y-%m-%d}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}

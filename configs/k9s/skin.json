@@ -1,0 +1,96 @@
+{
+  "k9s": {
+    "body": {
+      "fgColor": "#c0caf5",
+      "bgColor": "#1a1b26",
+      "logoColor": "#7aa2f7"
+    },
+    "prompt": {
+      "fgColor": "#c0caf5",
+      "bgColor": "#24283b",
+      "suggestColor": "#7dcfff"
+    },
+    "info": {
+      "fgColor": "#bb9af7",
+      "sectionColor": "#7aa2f7"
+    },
+    "dialog": {
+      "fgColor": "#c0caf5",
+      "bgColor": "#24283b",
+      "buttonFgColor": "#1a1b26",
+      "buttonBgColor": "#7aa2f7",
+      "buttonActiveFgColor": "#1a1b26",
+      "buttonActiveBgColor": "#7dcfff",
+      "labelFgColor": "#ff9e64",
+      "fieldFgColor": "#c0caf5"
+    },
+    "frame": {
+      "border": {
+        "fgColor": "#414868",
+        "focusColor": "#7aa2f7"
+      },
+      "menu": {
+        "fgColor": "#c0caf5",
+        "keyColor": "#7dcfff",
+        "numKeyColor": "#ff9e64"
+      },
+      "crumbs": {
+        "fgColor": "#1a1b26",
+        "bgColor": "#7aa2f7",
+        "activeColor": "#7dcfff"
+      },
+      "status": {
+        "completedColor": "#9ece6a",
+        "errorColor": "#f7768e",
+        "highlightColor": "#7dcfff",
+        "okColor": "#9ece6a",
+        "pendingColor": "#e0af68"
+      },
+      "title": {
+        "fgColor": "#7aa2f7",
+        "bgColor": "#1a1b26",
+        "highlightColor": "#bb9af7",
+        "counterColor": "#7dcfff",
+        "filterColor": "#ff9e64"
+      }
+    },
+    "views": {
+      "table": {
+        "fgColor": "#c0caf5",
+        "bgColor": "#1a1b26",
+        "header": {
+          "fgColor": "#7dcfff",
+          "bgColor": "#1a1b26",
+          "sorterColor": "#ff9e64"
+        }
+      },
+      "xray": {
+        "fgColor": "#c0caf5",
+        "bgColor": "#1a1b26",
+        "cursorColor": "#24283b",
+        "graphicColor": "#7aa2f7"
+      },
+      "charts": {
+        "bgColor": "#1a1b26",
+        "chartBgColor": "#1a1b26",
+        "dialBgColor": "#1a1b26",
+        "dialFgColor": "#7aa2f7"
+      },
+      "yaml": {
+        "keyColor": "#7aa2f7",
+        "colonColor": "#414868",
+        "valueColor": "#c0caf5"
+      },
+      "logs": {
+        "fgColor": "#c0caf5",
+        "bgColor": "#1a1b26",
+        "indicator": {
+          "fgColor": "#7dcfff",
+          "bgColor": "#24283b",
+          "toggleOnColor": "#9ece6a",
+          "toggleOffColor": "#565f89"
+        }
+      }
+    }
+  }
+}

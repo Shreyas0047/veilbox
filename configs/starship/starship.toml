@@ -36,5 +36,5 @@ style = "bold yellow"
 disabled = false
 
 [character]
-success_symbol = "[❯](bold #00d4aa)"
-error_symbol = "[❯](bold red)"
+success_symbol = "[❯](bold #7aa2f7)"
+error_symbol = "[❯](bold #f7768e)"

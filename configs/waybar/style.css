@@ -1,0 +1,109 @@
+/* Veilbox Linux — Tokyo Night Waybar Theme */
+
+* {
+    font-family: "JetBrains Mono", "Noto Sans", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.88); /* Tokyo Night Background */
+    border: 1px solid #24283b;
+    border-radius: 12px;
+    color: #c0caf5;
+    transition-property: background-color;
+    transition-duration: .4s;
+}
+
+/* Base module styling: rounded pill badges */
+#workspaces,
+#window,
+#custom-k8s,
+#custom-podman,
+#cpu,
+#memory,
+#network,
+#clock,
+#tray {
+    background-color: #24283b;
+    padding: 3px 12px;
+    margin: 4px 3px;
+    border-radius: 8px;
+    border: 1px solid #414868;
+}
+
+/* Niri Workspaces */
+#workspaces button {
+    padding: 0 6px;
+    color: #565f89;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #7aa2f7; /* Tokyo Night Blue */
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: rgba(122, 162, 247, 0.15);
+    color: #c0caf5;
+}
+
+/* Window Title */
+#window {
+    color: #7dcfff; /* Tokyo Cyan */
+    background: rgba(36, 40, 59, 0.6);
+}
+
+/* Kubernetes Module */
+#custom-k8s {
+    color: #7aa2f7;
+    border-color: rgba(122, 162, 247, 0.4);
+    background: rgba(122, 162, 247, 0.12);
+}
+
+#custom-k8s.connected {
+    color: #7aa2f7;
+}
+
+#custom-k8s.disconnected {
+    color: #565f89;
+}
+
+/* Podman / Container Module */
+#custom-podman {
+    color: #bb9af7; /* Tokyo Purple */
+    border-color: rgba(187, 154, 247, 0.4);
+    background: rgba(187, 154, 247, 0.12);
+}
+
+#custom-podman.active {
+    color: #bb9af7;
+}
+
+/* Telemetry Modules */
+#cpu {
+    color: #9ece6a; /* Tokyo Emerald Green */
+}
+
+#memory {
+    color: #e0af68; /* Tokyo Warm Yellow */
+}
+
+#network {
+    color: #2ac3de;
+}
+
+#clock {
+    color: #c0caf5;
+    font-weight: bold;
+}
+
+#tray {
+    background: transparent;
+    border: none;
+}

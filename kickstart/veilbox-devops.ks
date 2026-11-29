@@ -39,6 +39,7 @@ shim-x64
 
 # Wayland & Desktop
 niri
+waybar
 foot
 fuzzel
 mako
@@ -85,7 +86,15 @@ chmod 0440 /etc/sudoers.d/veilbox
 # Create config directories
 mkdir -p /etc/xdg/niri
 mkdir -p /etc/xdg/foot
+mkdir -p /etc/xdg/waybar
+mkdir -p /etc/skel/.config/nvim
 mkdir -p /usr/share/veilbox
+
+# Setup default user config skeletons
+mkdir -p /home/veilbox/.config/niri
+mkdir -p /home/veilbox/.config/foot
+mkdir -p /home/veilbox/.config/waybar
+mkdir -p /home/veilbox/.config/nvim
 
 # Set autologin for tty1 to launch Niri directly
 mkdir -p /etc/systemd/system/getty@tty1.service.d

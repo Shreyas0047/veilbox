@@ -11,6 +11,7 @@ spec:
   rpm_name: veilbox-experience-niri-desktop
   packages:
     - veilbox-experience-niri-desktop
+    - waybar
   provides:
     - desktop-environment
     - compositor-wayland

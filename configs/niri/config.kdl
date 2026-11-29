@@ -20,11 +20,11 @@ layout {
 
     border {
         active {
-            color "#00d4aa"
+            color "#7aa2f7"
             width 2
         }
         inactive {
-            color "#1a1a2e"
+            color "#24283b"
             width 1
         }
     }
@@ -43,9 +43,19 @@ window-rule {
     default-column-width { fixed 1200; }
 }
 
+window-rule {
+    match app-id="btop"
+    default-column-width { fixed 1000; }
+}
+
+window-rule {
+    match app-id="lazygit"
+    default-column-width { fixed 1200; }
+}
+
 // Spawn startup services
 spawn-at-startup "xwayland-satellite"
-spawn-at-startup "noctalia"
+spawn-at-startup "waybar"
 spawn-at-startup "mako"
 
 // Environment
@@ -71,6 +81,7 @@ binds {
     // --- DevOps Quick-Launch Shortcuts ---
     Mod+K spawn "foot" "--app-id=k9s" "-e" "k9s"
     Mod+B spawn "foot" "--app-id=btop" "-e" "btop"
+    Mod+G spawn "foot" "--app-id=lazygit" "-e" "lazygit"
 
     // --- Column Navigation ---
     Mod+H focus-column-left
