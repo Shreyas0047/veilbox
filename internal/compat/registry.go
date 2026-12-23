@@ -30,6 +30,10 @@ const (
 	TokenKubernetes         = "kubernetes"
 	TokenIaC                = "iac"
 	TokenObservability      = "observability"
+	TokenNetworking         = "networking"
+	TokenSecurity           = "security"
+	TokenRuntimes           = "runtimes"
+	TokenAI                 = "ai"
 	TokenDesktopEnvironment = "desktop-environment"
 	TokenCompositorWayland  = "compositor-wayland"
 	TokenTilingCompositor   = "tiling-compositor"
@@ -50,6 +54,10 @@ var registry = map[string]TokenCategory{
 	TokenKubernetes:         CategoryCapability,
 	TokenIaC:                CategoryCapability,
 	TokenObservability:      CategoryCapability,
+	TokenNetworking:         CategoryCapability,
+	TokenSecurity:           CategoryCapability,
+	TokenRuntimes:           CategoryCapability,
+	TokenAI:                 CategoryCapability,
 	TokenDesktopEnvironment: CategoryDesktop,
 	TokenCompositorWayland:  CategoryCompositor,
 	TokenTilingCompositor:   CategoryCompositor,

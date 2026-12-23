@@ -1,45 +1,41 @@
-# Veilbox DevOps Shell Enhancements
+# Veilbox Vibe-Coder & AI-Native Shell Enhancements
 
-# Aliases: Veilbox
+# Veilbox CLI
 alias v='veil'
+alias vb='veil box'
 alias vs='veil status'
-alias vi='veil install'
-alias ve='veil environment list'
+alias vd='veil doctor'
 
-# Aliases: Kubernetes
-alias k='kubectl'
-alias kgp='kubectl get pods'
-alias kgs='kubectl get services'
-alias kgd='kubectl get deployments'
-alias kga='kubectl get all'
-alias kl='kubectl logs'
-alias klf='kubectl logs -f'
-alias kdp='kubectl describe pod'
-alias kctx='kubectx'
-alias kns='kubens'
+# AI Coding Agents
+alias cc='claude'
+alias cx='codex'
+alias oc='opencode'
 
-# Aliases: Containers (Podman / Docker)
-alias p='podman'
+# Containers (Podman / Docker drop-in)
 alias d='podman'
 alias docker='podman'
 alias dps='podman ps'
-alias di='podman images'
-alias dlogs='podman logs'
+alias lzd='lazydocker'
 
-# Aliases: Infrastructure as Code
-alias tf='tofu'
-alias tfp='tofu plan'
-alias tfa='tofu apply'
-alias tfd='tofu destroy'
-alias ansible-dry='ansible-playbook --check'
-
-# Aliases: Utilities
-alias top='btop'
+# Modern Unix & Git
 alias lg='lazygit'
+alias ff='fastfetch'
+command -v bat &>/dev/null && alias cat='bat --paging=never'
+command -v eza &>/dev/null && alias ls='eza --icons' && alias ll='eza -la --icons'
 
-# Default editor
-export EDITOR="nvim"
-export VISUAL="nvim"
+# Default Editor
+export EDITOR="code --wait"
+export VISUAL="code --wait"
 
-# Kubernetes KUBECONFIG default search
-export KUBECONFIG="$HOME/.kube/config"
+# Isolated AI/ML Python virtualenv + user local bins
+export PATH="$HOME/.local/bin:/opt/veilbox/ai-venv/bin:$PATH"
+
+# Load user AI API keys if present
+[ -f "$HOME/.config/veilbox/ai.env" ] && set -a && source "$HOME/.config/veilbox/ai.env" && set +a
+
+# Shell enhancements
+command -v starship &>/dev/null && eval "$(starship init bash)"
+command -v zoxide &>/dev/null && eval "$(zoxide init bash)"
+command -v direnv &>/dev/null && eval "$(direnv hook bash)"
+command -v atuin &>/dev/null && eval "$(atuin init bash)"
+command -v mise &>/dev/null && eval "$(mise activate bash)"

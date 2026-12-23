@@ -4,11 +4,14 @@ metadata:
   name: cloud
   display_name: "Cloud"
   domain: Cloud
-  tier: planned
+  tier: implemented
 spec:
   provides:
     - cloud
   requires: []
   conflicts: []
-  rpm_payload: false
-  description: "Cloud provider CLIs and authentication tooling (PLANNED)"
+  rpm_payload: true
+  packages:
+    - awscli2
+    - gh
+  description: "Cloud provider CLIs and GitHub operations tooling (awscli2, gh)"

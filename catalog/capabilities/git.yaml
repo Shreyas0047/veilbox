@@ -2,7 +2,7 @@ schema_version: 1
 kind: capability
 metadata:
   name: git
-  display_name: "Git"
+  display_name: "Git & GitHub"
   domain: Core
   tier: implemented
 spec:
@@ -13,4 +13,6 @@ spec:
   rpm_payload: true
   packages:
     - git
-  description: "Git distributed version control and supporting tooling"
+    - gh
+    - git-delta
+  description: "Git, GitHub CLI, and delta diff tooling"

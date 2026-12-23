@@ -98,8 +98,8 @@ func TestStatusOverview(t *testing.T) {
 		t.Fatalf("status: %v\n%s", err, out)
 	}
 	for _, want := range []string{
-		"Veilbox v3",
-		"Implementation Phase:   0 (Foundation)",
+		"Veilbox — Fedora AI-Native Workstation",
+		"Implementation Phase:   1.0 (Vibe-Coder Workstation)",
 		"Known Profiles:         5",
 		"Known Capabilities:     5",
 		"Known Environments:     2",

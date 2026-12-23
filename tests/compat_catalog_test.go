@@ -20,15 +20,15 @@ func lookupComp(t *testing.T, comps []compat.Component, name string) compat.Comp
 
 // TestCatalogCompatDeclarationValid verifies the committed catalog passes the
 // Phase 1 compatibility declaration check (all tokens registered, slots valid)
-// and projects to exactly 7 components (5 capabilities + 2 environments).
+// and projects to exactly 14 components (12 capabilities + 2 environments).
 func TestCatalogCompatDeclarationValid(t *testing.T) {
 	c := loadCommittedCatalog(t)
 	if err := c.ValidateCompat(); err != nil {
 		t.Fatalf("committed catalog failed compat declaration validation: %v", err)
 	}
 	comps := c.ToComponents()
-	if len(comps) != 10 {
-		t.Fatalf("expected 10 compat components (8 caps + 2 envs), got %d", len(comps))
+	if len(comps) != 14 {
+		t.Fatalf("expected 14 compat components (12 caps + 2 envs), got %d", len(comps))
 	}
 }
 
@@ -48,6 +48,10 @@ func TestCatalogFullSelectedSetValid(t *testing.T) {
 		lookupComp(t, comps, "kubernetes"),
 		lookupComp(t, comps, "iac"),
 		lookupComp(t, comps, "observability"),
+		lookupComp(t, comps, "networking"),
+		lookupComp(t, comps, "security"),
+		lookupComp(t, comps, "runtimes"),
+		lookupComp(t, comps, "ai"),
 	}
 
 	rep, ie := compat.Validate(compat.Input{Selected: selected})

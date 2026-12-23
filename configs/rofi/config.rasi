@@ -1,0 +1,101 @@
+configuration {
+    modes:              "drun,run";
+    sorting-method:     "normal";
+    show-icons:         true;
+    icon-theme:         "Papirus-Dark";
+    terminal:           "kitty";
+    matching:           "regex";
+    drun-match-fields:  "name,generic,exec";
+    display-run:        "Run:";
+    display-drun:       "Apps:";
+    kb-row-up:          "Up,Control+p";
+    kb-row-down:        "Down,Control+n";
+    drun-display-format: "{name}";
+}
+
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    separatorcolor: transparent;
+}
+
+window {
+    width:            28%;
+    background-color: @surface-dim;
+    border:           1px;
+    border-color:     @on-surface-variant;
+    border-radius:    0px;
+    padding:          0;
+    location:         center;
+}
+
+mainbox {
+    background-color: transparent;
+    children:         [ inputbar, message, listview ];
+    spacing:          0;
+    padding:          0px;
+    margin:           6px;
+}
+
+inputbar {
+    background-color: transparent;
+    padding:          4px 10px;
+    margin:           0 0 8px 0;
+    children:         [ prompt, entry ];
+    spacing:          6px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color:       @primary;
+    font:             "JetBrains Mono Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color:       @on-surface;
+    placeholder:      "Search...";
+    placeholder-color: @outline;
+    font:             "JetBrains Mono 12";
+    cursor:           text;
+}
+
+listview {
+    scrollbar:        false;
+    background-color: transparent;
+    lines:            8;
+    spacing:          4px;
+    fixed-height:     false;
+}
+
+element {
+    background-color: transparent;
+    text-color:       @on-surface;
+    border-radius:    0px;
+    padding:          8px 10px;
+    spacing:          8px;
+    orientation:      horizontal;
+    cursor:           pointer;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @on-surface;
+}
+
+element selected.normal {
+    background-color: @primary;
+    text-color:       @on-primary;
+}
+
+element-icon {
+    size:             20px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    font:             "JetBrains Mono 11";
+    vertical-align:   0.5;
+}

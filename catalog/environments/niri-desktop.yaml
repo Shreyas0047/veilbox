@@ -2,16 +2,37 @@ schema_version: 1
 kind: environment
 metadata:
   name: niri-desktop
-  display_name: "Niri Scrollable Tiling Desktop"
-  description: "Niri compositor with Noctalia shell, Mako notifications, and Fuzzel launcher"
+  display_name: "Niri Desktop (val-niri)"
+  description: "Niri compositor with Waybar, Kitty, Rofi, Dunst, Yazi, Thunar, and dynamic Matugen theming"
 spec:
   compositor: niri
-  shell: noctalia
+  shell: waybar
   session_file: niri.desktop
-  rpm_name: veilbox-experience-niri-desktop
+  rpm_name: niri
   packages:
-    - veilbox-experience-niri-desktop
+    - niri
     - waybar
+    - rofi-wayland
+    - dunst
+    - yazi
+    - thunar
+    - papirus-icon-theme
+    - jetbrains-mono-fonts
+    - grim
+    - slurp
+    - wl-clipboard
+    - cliphist
+    - pavucontrol
+    - blueman
+    - network-manager-applet
+    - polkit-gnome
+    - brightnessctl
+    - playerctl
+    - pipewire
+    - wireplumber
+    - mesa-dri-drivers
+    - mesa-vulkan-drivers
+    - xorg-x11-server-Xwayland
   provides:
     - desktop-environment
     - compositor-wayland
@@ -23,8 +44,8 @@ spec:
   conflicts: []
   slots:
     compositor: niri
-    shell: noctalia
-    notification: mako
-    launcher: fuzzel
+    shell: waybar
+    notification: dunst
+    launcher: rofi
   identity_assets:
-    wallpaper: /usr/share/veilbox/identity/niri-desktop/wallpaper.png
+    wallpaper: /usr/share/veilbox/wallpapers/veilbox-midnight.svg

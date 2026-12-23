@@ -10,6 +10,9 @@ spec:
     - git
     - container
     - cloud
+    - iac
+    - networking
+    - security
   optional_capabilities:
     - editor
   workspace_preferences:

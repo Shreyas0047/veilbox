@@ -2,7 +2,7 @@ schema_version: 1
 kind: capability
 metadata:
   name: terminal
-  display_name: "Terminal"
+  display_name: "Terminal & Shell Glue"
   domain: Core
   tier: implemented
 spec:
@@ -12,5 +12,15 @@ spec:
   conflicts: []
   rpm_payload: true
   packages:
-    - foot
-  description: "A modern terminal emulator and related terminal tooling"
+    - kitty
+    - tmux
+    - bat
+    - fd-find
+    - direnv
+    - zoxide
+    - fzf
+    - ripgrep
+    - jq
+    - htop
+    - fastfetch
+  description: "Kitty terminal emulator, tmux, fastfetch, htop, and modern CLI productivity tools"

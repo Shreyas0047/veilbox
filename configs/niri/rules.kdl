@@ -1,0 +1,39 @@
+recent-windows {
+    binds {
+        Mod+Tab         { next-window scope="workspace"; }
+        Mod+Shift+Tab   { previous-window scope="workspace"; }
+    }
+}
+
+window-rule {
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="kitty"
+    opacity 0.94
+}
+
+window-rule {
+    match app-id="code"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="zen"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="pavucontrol|blueman-manager|nm-connection-editor"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 650; }
+}
+
+window-rule {
+    match app-id="veilbox-float"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}

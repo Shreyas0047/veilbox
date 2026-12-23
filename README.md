@@ -4,23 +4,20 @@
 
   <h1>Veilbox Linux</h1>
 
-  <p><strong>The Container-Native, Keyboard-Driven Linux Distribution for DevOps & Infrastructure Engineers</strong></p>
+  <p><strong>The AI-Native, Vibe-Coder Fedora Distribution — Styled with <code>val-niri</code> Aesthetics & Isolated Project Sandboxes</strong></p>
 
   <p>
     <a href="https://github.com/Shreyas0047/veilbox/actions/workflows/ci.yml">
-      <img alt="CI Status" src="https://img.shields.io/github/actions/workflow/status/Shreyas0047/veilbox/ci.yml?branch=v3&style=for-the-badge&logo=github&label=CI&color=00d4aa">
+      <img alt="CI Status" src="https://img.shields.io/github/actions/workflow/status/Shreyas0047/veilbox/ci.yml?branch=v3&style=for-the-badge&logo=github&label=CI&color=a3c9fe">
     </a>
-    <a href="https://github.com/Shreyas0047/veilbox/releases">
-      <img alt="Version" src="https://img.shields.io/badge/Release-v3.0--devops-blueviolet?style=for-the-badge&logo=git">
-    </a>
-    <a href="#-specifications">
+    <a href="#-getting-started">
       <img alt="Base Fedora" src="https://img.shields.io/badge/Base-Fedora%2041-51A2DA?style=for-the-badge&logo=fedora">
     </a>
-    <a href="#-desktop-experience">
+    <a href="#-visual-identity-val-niri">
       <img alt="Compositor Niri" src="https://img.shields.io/badge/Compositor-Niri%20Wayland-6A0DAD?style=for-the-badge">
     </a>
-    <a href="#-the-devops-stack">
-      <img alt="Container Podman" src="https://img.shields.io/badge/Container-Podman%20%2B%20Docker-892CA0?style=for-the-badge&logo=podman">
+    <a href="#-ai-mcp--vibe-coder-stack">
+      <img alt="AI Ollama + MCP" src="https://img.shields.io/badge/AI-Ollama%20%2B%20MCP-00ADD8?style=for-the-badge">
     </a>
     <a href="LICENSE">
       <img alt="License GPL 2.0" src="https://img.shields.io/badge/License-GPL%202.0-FF6F00?style=for-the-badge">
@@ -33,229 +30,136 @@
 
 ---
 
-## ⚡ What is Veilbox?
+## ⚡ Why Veilbox?
 
-**Veilbox** is an open-source Linux distribution and cloud operations platform designed from the ground up for **DevOps Engineers, SREs, and Platform Engineers**. 
+**Veilbox** is an opinionated, Fedora-based Linux workstation built for **vibe coders and AI-native builders**.
 
-Standard desktop distributions waste 1.5GB to 2.5GB of RAM running monolithic desktop environments (GNOME/KDE) before you launch your first container. Setting up container engines, bridge networking, Kubernetes CLIs, OpenTofu, and cloud credentials often takes hours on every new machine.
+Most developer distros target senior DevOps engineers who already spend 10 minutes scripting their own `kubectl` setup. Meanwhile, AI-first builders hit constant friction: conflicting Python/Node versions, broken MCP JSON configs, agents running risky commands directly on the host OS, and bloated desktop environments eating RAM before a single local LLM or dev server starts.
 
-Veilbox eliminates this friction entirely:
-- **Boots directly into [Niri](https://github.com/niri-wm/niri)** — an ultra-fluid, infinite-scrolling Wayland tiling compositor running at **<450 MB idle RAM**, leaving all your system resources for local Kubernetes clusters, containers, and VMs.
-- **Pre-configured DevOps toolchain** — Docker/Podman (rootless, sockets pre-wired), `kubectl`, `helm`, `k9s`, `opentofu`, `ansible`, and `btop` ready out of the box.
-- **Engineered with the `veil` engine** — an authoritative Go platform that manages your engineering profiles, environments, and toolchains declaratively with preflight compatibility validation.
+Veilbox solves this out of the box:
+- **Minimalist [`val-niri`](https://github.com/revaljonathan/val-niri) Aesthetic:** Clean Niri scrollable tiling + Waybar + Kitty + Rofi + Dunst + Yazi/Thunar + dynamic `swww` & `matugen` wallpaper theming.
+- **Pre-Wired AI & MCP Stack:** **Ollama**, **Claude Code**, **Codex**, **OpenCode**, **VS Code**, **Zen Browser**, pre-configured MCP servers (`context7`, `playwright`, `filesystem`, `git`), and curated agent skills.
+- **Safe Agent Sandboxes (`veil box`):** Rootless Podman project boxes that mount your workspace safely so AI coding agents can build and test without breaking your host OS.
+- **Daily-Driver Ready:** PipeWire audio (`pavucontrol`), NetworkManager Wi-Fi, BlueZ/Blueman Bluetooth, Mesa/Vulkan graphics, `grim`/`slurp` screenshots, and `cliphist` clipboard history.
 
 ---
 
-## 🖥️ Desktop Experience
+## 🎨 Visual Identity (`val-niri`)
 
-Veilbox adopts an uncompromising, keyboard-driven Wayland workflow powered by **Niri**, **Foot**, **Fuzzel**, and **Starship**.
+Veilbox adapts the minimalist, sharp-edged aesthetic of [`revaljonathan/val-niri`](https://github.com/revaljonathan/val-niri) onto Fedora:
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><strong>Component</strong></td>
-      <td align="center"><strong>Tool</strong></td>
-      <td align="center"><strong>Highlight</strong></td>
-    </tr>
-    <tr>
-      <td><strong>Compositor</strong></td>
-      <td><a href="https://github.com/niri-wm/niri">Niri</a></td>
-      <td>Infinite horizontal scrollable-tiling, multi-monitor, Wayland-native</td>
-    </tr>
-    <tr>
-      <td><strong>Terminal</strong></td>
-      <td><a href="https://codeberg.org/dnkl/foot">Foot</a></td>
-      <td>Blazing fast, GPU-accelerated, lightweight, UTF-8/emoji native</td>
-    </tr>
-    <tr>
-      <td><strong>Launcher</strong></td>
-      <td><a href="https://codeberg.org/dnkl/fuzzel">Fuzzel</a></td>
-      <td>Instant application launcher & dmenu replacement</td>
-    </tr>
-    <tr>
-      <td><strong>Prompt</strong></td>
-      <td><a href="https://starship.rs">Starship</a></td>
-      <td>Context-aware prompt showing active K8s cluster/namespace & AWS profile</td>
-    </tr>
-    <tr>
-      <td><strong>Notifications</strong></td>
-      <td><a href="https://github.com/emersion/mako">Mako</a></td>
-      <td>Low-latency Wayland notification daemon</td>
-    </tr>
-  </table>
-</div>
+| Component | Tool | Role |
+|---|---|---|
+| **Compositor** | [Niri](https://github.com/niri-wm/niri) | Infinite horizontal scrollable tiling with `2px` sharp borders & smooth cubic-bezier animations |
+| **Status Bar** | Waybar | Slim top bar with active dev ports (`:3000/:5173/:8000`), `veil box` count, Ollama status, Wi-Fi & battery |
+| **Terminal** | Kitty | `0.88` opacity, block cursor with trail, JetBrainsMono Nerd Font |
+| **Launcher** | Rofi (Wayland) | App launcher, `cliphist` clipboard picker, and power menu |
+| **Notifications** | Dunst | Crisp top-right notifications with `0px` corners |
+| **Files & Browser** | Yazi + Thunar + **Zen Browser** | TUI + GUI file management with Papirus icons and Zen Browser via Flathub |
+| **Dynamic Theme** | `swww` + `matugen` | One-key wallpaper switching (`Mod+Shift+Z`) re-themes Niri, Waybar, Kitty, Rofi, and Dunst |
 
 ### ⌨️ Keybindings Quick Reference
 
-| Shortcut | Action | DevOps Utility |
-|---|---|---|
-| `Mod + Return` | Open Foot Terminal | Instant terminal access |
-| `Mod + K` | Launch Floating **K9s** | Instant Kubernetes cluster management |
-| `Mod + B` | Launch **Btop** | Real-time CPU, RAM, disk, and process monitor |
-| `Mod + D` | Open Fuzzel App Launcher | Fuzzy-find any installed tool or utility |
-| `Mod + H / L` | Focus Column Left / Right | Navigate through infinite horizontal workspace |
-| `Mod + Shift + S` | Interactive Screenshot | Area selection copied straight to Wayland clipboard |
-| `Mod + Q` | Close Window | Clean process termination |
-| `Mod + Shift + Q` | Exit Niri | Clean logout |
-
-> *`Mod` is bound to the `Super` (Windows) key by default.*
+| Shortcut | Action |
+|---|---|
+| `Mod + Return` | Open **Kitty** terminal |
+| `Mod + D` | Open **Rofi** app launcher |
+| `Mod + C` | Launch **VS Code** |
+| `Mod + B` | Launch **Zen Browser** |
+| `Mod + Y` / `Mod + E` | **Yazi** (TUI) / **Thunar** (GUI) file manager |
+| `Mod + G` / `Mod + T` | Floating **Lazygit** / **htop** |
+| `Mod + V` | Clipboard history (**cliphist** + Rofi) |
+| `Mod + Shift + Z` | Cycle wallpaper & regenerate **Matugen** theme |
+| `Mod + Shift + S` / `Print` | Area / Full screenshot to clipboard (`grim` + `slurp`) |
+| `Mod + W` | Toggle Niri workspace overview |
 
 ---
 
-## ☸️ The Pre-Baked DevOps Stack
+## 🤖 AI, MCP & Vibe-Coder Stack
 
-No more curl-piping random installation scripts. Veilbox packages a complete cloud-native infrastructure toolchain:
+| Category | Included Tooling |
+|---|---|
+| **Editor & Browser** | **VS Code**, **Neovim**, **Zen Browser** |
+| **AI Coding & LLMs** | **Ollama** (`ollama.service`), **Claude Code**, **OpenAI Codex CLI**, **OpenCode** |
+| **MCP & Skills** | Pre-wired `~/.config/veilbox/mcp_servers.json` (`filesystem`, `context7`, `playwright`, `git`) + `~/.agents/skills/` |
+| **Languages & Runtimes** | **Python 3** + `pip` + `uv` (isolated `/opt/veilbox/ai-venv`), **Node.js** + `npm` + `pnpm`, **Rust** + `cargo`, **Go** |
+| **Containers** | **Podman**, `podman-docker`, `podman-compose`, `buildah`, `skopeo`, `lazydocker` |
+| **VCS & CLI Glue** | `git`, `gh`, `lazygit`, `git-delta`, `tmux`, `bat`, `eza`, `fd-find`, `ripgrep`, `fzf`, `jq`, `zoxide`, `direnv`, `starship`, `fastfetch`, `htop` |
+| **Hardware & Desktop** | PipeWire + `pavucontrol`, NetworkManager + `nm-applet`, BlueZ + `blueman`, Mesa/Vulkan, `polkit-gnome` |
 
-| Domain | Included Tooling | Details |
-|---|---|---|
-| **Containers** | `podman`, `podman-docker`, `buildah`, `skopeo` | Full rootless container runtime with standard `docker` CLI drop-in compatibility and cgroups v2 |
-| **Kubernetes** | `kubectl`, `helm`, `k9s`, `kubectx`, `kubens` | Cluster administration, chart management, multi-cluster context switching, and interactive TUI |
-| **Infrastructure as Code** | `opentofu`, `ansible`, `packer` | Open-source declarative infrastructure provisioning and automated configuration management |
-| **Observability & Inspection** | `btop`, `jq`, `yq`, `ripgrep`, `fzf` | High-performance JSON/YAML processors, regex search, fuzzy finding, and system telemetry |
-| **Git & Version Control** | `git`, `lazygit`, `gh` | Rapid Git commit manipulation, terminal Git visualization, and GitHub API interactions |
+---
 
-### ⚡ Pre-Configured Shell Aliases
-
-Sourced automatically via `/etc/profile.d/veilbox.sh` or `configs/bash/veilbox.bashrc`:
+## 🛡️ `veil` Control Plane & Sandboxes
 
 ```bash
-# Kubernetes
-k='kubectl'              kgp='kubectl get pods'         kga='kubectl get all'
-kl='kubectl logs -f'     kdp='kubectl describe pod'     kctx='kubectx'
+# Preview or apply the Vibe-Coder workstation on Fedora 41/42
+./veil onboard --dry-run
+sudo ./veil onboard
 
-# Containers
-d='podman'               docker='podman'                dps='podman ps'
-di='podman images'       dlogs='podman logs -f'
+# Run diagnostics across desktop, runtimes, AI tools, and dotfiles
+./veil doctor
 
-# Infrastructure as Code
-tf='tofu'                tfp='tofu plan'                tfa='tofu apply'
+# Spin up an isolated rootless Podman sandbox for an AI agent
+./veil box create my-app -p 3000:3000
+./veil box enter my-app
+./veil box list
+./veil box rm my-app
+
+# Inspect platform & environment state
+./veil status
 ```
-
----
-
-## 🎯 Role-Based Engineering Profiles
-
-Veilbox organizes capabilities into declarative YAML profiles (`catalog/profiles/`). Run `veil onboard` to select your role:
-
-- **🛠️ DevOps (`devops`):** The flagship profile. Full container runtime, Kubernetes toolchain, OpenTofu, Ansible, observability, Git, and Foot terminal.
-- **🛡️ Site Reliability Engineer (`sre`):** Emphasizes incident triage, observability (`btop`, `jq`, `yq`, `ripgrep`), Kubernetes cluster health, and container inspection.
-- **🏗️ Platform Engineer (`platform-engineer`):** Optimized for building internal developer platforms, Helm charts, OpenTofu modules, and local Kind/Minikube clusters.
-- **☁️ Cloud Engineer (`cloud-engineer`):** Streamlined for container image packaging, cloud CLI workflows, and infrastructure provisioning.
-- **💻 Developer (`developer`):** Fast, distraction-free environment with Neovim, Foot, Git, and container isolation.
 
 ---
 
 ## 🚀 Getting Started
 
-Veilbox offers **two installation workflows** to match how you work:
-
-### Method 1: Bootable Live ISO (Bare Metal or VM)
-
-Download or build the bootable Veilbox Live ISO and flash it to a USB drive:
-
-1. **Flash with Etcher, Ventoy, or dd:**
-   ```bash
-   sudo dd if=veilbox-3.0-devops-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
-   ```
-2. **Boot the system:** Boots straight into the live Niri Wayland session on `tty1` (User: `veilbox`, Password: `veilbox`, with passwordless sudo).
-3. **Launch K9s or Podman:** Press `Mod+K` or `Mod+Return` to begin working immediately.
-
-### Method 2: In-Place Platform Setup (Existing Fedora Machine)
-
-If you already have a Fedora 41+ installation or VM, transform it into Veilbox in seconds using the `veil` engine:
+### Option 1: Bootable Fedora Live ISO
+Build the lean Fedora 41 Live ISO (`kickstart/veilbox.ks`) via Podman/Docker or GitHub Actions:
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/Shreyas0047/veilbox.git
-cd veilbox
-
-# 2. Build the veil CLI binary
-make build
-
-# 3. Preview onboarding in dry-run mode
-./veil onboard --profile devops --dry-run
-
-# 4. Apply the DevOps profile to your system
-sudo ./veil onboard --profile devops
-```
-
----
-
-## 🔧 CLI Command Reference
-
-The `veil` CLI is your control plane for managing environments, toolchains, and profiles:
-
-```bash
-# Onboard your workstation to a specific profile
-veil onboard --profile devops
-
-# Inspect catalog environments
-veil environment list
-veil environment info niri-desktop
-
-# Preflight plan generator (verifies compatibility before touching packages)
-veil plan install niri-desktop kubernetes container terminal
-
-# Check active platform and environment health
-veil status
-
-# Generate bash auto-completion
-source <(veil completion bash)
-```
-
----
-
-## 🏛️ Project Architecture & Lineage
-
-Veilbox has evolved across three distinct architectural milestones:
-
-```
-veilbox/
-├── cmd/veil/           # `veil` CLI source code (Go 1.24+)
-├── internal/           # Subsystems: compat solver, catalog, plan, state, dnf, hooks
-├── catalog/            # Declarative YAML manifests (profiles, capabilities, environments)
-├── configs/            # Pre-configured dotfiles (Niri, Foot, Starship, Bash)
-├── kickstart/          # Fedora Kickstart definition (veilbox-devops.ks)
-├── scripts/            # Automated ISO builder (scripts/build-iso.sh)
-├── docs/               # Architecture Decision Records (ADRs) & specs
-├── tests/              # End-to-end integration and unit test suites
-└── archive/            # Preserved historical milestones
-    ├── v1/             # From-Scratch Linux Kernel 7.1 + Busybox OS & 25-chapter book
-    └── v2/             # Debian Trixie Live-Build ISO & Calamares installer
-```
-
-- **[Veilbox v3 (Current Platform)](.)**: Fedora-based, declarative operations platform with Go engine.
-- **[Veilbox v2 (Debian Live ISO)](archive/v2/README.md)**: Debian Trixie live-build distribution with Calamares.
-- **[Veilbox v1 (From-Scratch OS)](archive/v1/README.md)**: Scratch Linux kernel + initramfs OS documented with a [25-Chapter LaTeX Architecture Book](archive/v1/veilbox-guide.pdf).
-
----
-
-## 🔨 Building the ISO from Source
-
-You can build the bootable ISO locally using Podman/Docker or natively on Fedora:
-
-```bash
-# Build the ISO using containerized livemedia-creator
 ./scripts/build-iso.sh
 ```
 
-The resulting ISO will be generated in `output/veilbox-3.0-devops-x86_64.iso`. You can boot it immediately in QEMU:
+Boot the generated ISO in QEMU:
 
 ```bash
 qemu-system-x86_64 -m 4096 -smp 4 -enable-kvm -cdrom output/*.iso
 ```
 
+### Option 2: Bootstrap an Existing Fedora 41/42 Machine
+
+```bash
+git clone https://github.com/Shreyas0047/veilbox.git
+cd veilbox
+make build
+./veil onboard --dry-run
+sudo ./veil onboard
+```
+
 ---
 
-## 🤝 Contributing
+## 📂 Repository Structure
 
-Veilbox is built with love by developers, for developers. Contributions are warmly welcomed:
+```
+veilbox/
+├── cmd/veil/           # `veil` CLI (onboard, install, box, doctor, status, plan)
+├── internal/           # Go subsystems (box, catalog, compat, config, dnf, domain, hooks, plan, state)
+├── catalog/            # Declarative YAML manifests (profiles, capabilities, environments)
+├── configs/            # val-niri dotfiles, Waybar HUD, Matugen templates, MCPs, skills, scripts
+├── branding/           # Wallpapers & visual assets
+├── kickstart/          # Fedora Live ISO Kickstart (veilbox.ks)
+├── scripts/            # ISO build script (build-iso.sh)
+├── tests/              # Unit & CLI integration tests
+└── archive/            # Historical Veilbox v1 (custom kernel) & v2 (Debian ISO)
+```
 
-1. Fork the repository: `https://github.com/Shreyas0047/veilbox`
-2. Create a feature branch: `git checkout -b feat/my-new-capability`
-3. Run formatting and test checks: `make check`
-4. Commit your changes: `git commit -m "feat: add terraform-validator capability"`
-5. Push to the branch and open a Pull Request.
+---
+
+## 🛠️ Development & Testing
+
+```bash
+make check    # Runs gofmt, go vet, go test ./..., and builds ./veil
+```
 
 ---
 

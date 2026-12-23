@@ -1,0 +1,17 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: ai
+  display_name: "AI & MCP Development"
+  domain: AI
+  tier: implemented
+spec:
+  provides:
+    - ai
+  requires:
+    - runtimes
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - ollama
+  description: "Local Ollama LLM runtime, AI coding CLIs, MCP servers, and isolated Python AI environment"

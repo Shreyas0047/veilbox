@@ -2,7 +2,7 @@ schema_version: 1
 kind: capability
 metadata:
   name: editor
-  display_name: "Editor"
+  display_name: "Editors"
   domain: Core
   tier: implemented
 spec:
@@ -12,5 +12,6 @@ spec:
   conflicts: []
   rpm_payload: true
   packages:
+    - code
     - neovim
-  description: "A source code editor and editing tooling"
+  description: "VS Code and Neovim for GUI and terminal development"

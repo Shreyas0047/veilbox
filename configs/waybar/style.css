@@ -1,109 +1,106 @@
-/* Veilbox Linux — Tokyo Night Waybar Theme */
-
 * {
-    font-family: "JetBrains Mono", "Noto Sans", "Font Awesome 6 Free", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrains Mono", sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
     min-height: 0;
 }
 
+@import "colors.css";
+
 window#waybar {
-    background-color: rgba(26, 27, 38, 0.88); /* Tokyo Night Background */
-    border: 1px solid #24283b;
-    border-radius: 12px;
-    color: #c0caf5;
-    transition-property: background-color;
-    transition-duration: .4s;
+    background-color: alpha(@base, 0.85);
+    color: @text;
+    transition: background-color 0.3s ease;
 }
 
-/* Base module styling: rounded pill badges */
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 6px;
+}
+
+/* ===== COMMON MODULE STYLES ===== */
 #workspaces,
 #window,
-#custom-k8s,
-#custom-podman,
+#clock,
+#custom-ports,
+#custom-veilbox,
+#custom-ollama,
 #cpu,
 #memory,
+#pulseaudio,
 #network,
-#clock,
-#tray {
-    background-color: #24283b;
-    padding: 3px 12px;
-    margin: 4px 3px;
-    border-radius: 8px;
-    border: 1px solid #414868;
-}
-
-/* Niri Workspaces */
-#workspaces button {
+#battery {
     padding: 0 6px;
-    color: #565f89;
-    border-radius: 6px;
-    background: transparent;
-    border: none;
+    color: @text;
+    background-color: transparent;
 }
 
-#workspaces button.focused,
-#workspaces button.active {
-    color: #7aa2f7; /* Tokyo Night Blue */
-    font-weight: bold;
+#window {
+    color: @subtext;
+}
+
+/* ===== WORKSPACES (val-niri style) ===== */
+#workspaces {
+    border-radius: 0px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @primary;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#workspaces button.empty {
+    color: @text;
+    opacity: 0.35;
 }
 
 #workspaces button:hover {
-    background: rgba(122, 162, 247, 0.15);
-    color: #c0caf5;
+    color: @primary;
+    opacity: 1;
 }
 
-/* Window Title */
-#window {
-    color: #7dcfff; /* Tokyo Cyan */
-    background: rgba(36, 40, 59, 0.6);
+#workspaces button.active {
+    background: @primary;
+    color: @on_primary;
 }
 
-/* Kubernetes Module */
-#custom-k8s {
-    color: #7aa2f7;
-    border-color: rgba(122, 162, 247, 0.4);
-    background: rgba(122, 162, 247, 0.12);
+#workspaces button.urgent {
+    color: @text;
+    border-bottom: 2px solid alpha(@text, 0.70);
 }
 
-#custom-k8s.connected {
-    color: #7aa2f7;
+/* ===== VIBE-CODER HUD ===== */
+#custom-ports.active {
+    color: @primary;
 }
 
-#custom-k8s.disconnected {
-    color: #565f89;
+#custom-ports.idle,
+#custom-veilbox.idle,
+#custom-ollama.offline {
+    color: @subtext;
+    opacity: 0.5;
 }
 
-/* Podman / Container Module */
-#custom-podman {
-    color: #bb9af7; /* Tokyo Purple */
-    border-color: rgba(187, 154, 247, 0.4);
-    background: rgba(187, 154, 247, 0.12);
+#custom-veilbox.active {
+    color: @tertiary;
 }
 
-#custom-podman.active {
-    color: #bb9af7;
+#custom-ollama.online {
+    color: @secondary;
 }
 
-/* Telemetry Modules */
-#cpu {
-    color: #9ece6a; /* Tokyo Emerald Green */
+/* ===== BATTERY ===== */
+#battery {
+    background-color: alpha(@secondary, 0.10);
+    margin: 4px 0;
+    padding: 0 8px;
 }
 
-#memory {
-    color: #e0af68; /* Tokyo Warm Yellow */
-}
-
-#network {
-    color: #2ac3de;
-}
-
-#clock {
-    color: #c0caf5;
-    font-weight: bold;
-}
-
-#tray {
-    background: transparent;
-    border: none;
+#battery.critical:not(.charging) {
+    color: @base;
+    background-color: alpha(@error, 1);
 }

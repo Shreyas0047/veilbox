@@ -37,11 +37,11 @@ jobs:
               livemedia-creator \
                 --make-iso \
                 --no-virt \
-                --ks=/veilbox/kickstart/veilbox-devops.ks \
+                --ks=/veilbox/kickstart/veilbox.ks \
                 --resultdir=/output \
-                --project='Veilbox DevOps' \
+                --project='Veilbox' \
                 --releasever=41 \
-                --volid='Veilbox-DevOps-3'
+                --volid='Veilbox-1'
             "
 
       - name: Upload ISO Artifact

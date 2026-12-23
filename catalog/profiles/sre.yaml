@@ -12,6 +12,8 @@ spec:
     - cloud
     - kubernetes
     - observability
+    - networking
+    - security
   optional_capabilities:
     - editor
     - iac

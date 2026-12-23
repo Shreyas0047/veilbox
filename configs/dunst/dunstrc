@@ -1,0 +1,37 @@
+[global]
+separator_height = 0
+separator_color = frame
+min_icon_size = 48
+max_icon_size = 128
+markup = full
+gap_size = 4
+frame_color = "#8d9199"
+frame_width = 1
+highlight = "#a3c9fe"
+font = JetBrains Mono 10
+width = (320, 480)
+height = (50, 400)
+progress_bar = true
+progress_bar_height = 8
+progress_bar_corner_radius = 0
+progress_bar_frame_width = 1
+padding = 8
+origin = top-right
+offset = (10, 42)
+format = "<span foreground='#8d9199'>%a</span>\n<b>%s</b>\n%b"
+history_ignore = false
+
+[urgency_low]
+    background = "#111418D9"
+    foreground = "#e1e2e8"
+    highlight = "#a3c9fe"
+
+[urgency_normal]
+    background = "#111418D9"
+    foreground = "#e1e2e8"
+    highlight = "#a3c9fe"
+
+[urgency_critical]
+    background = "#a7060fD9"
+    foreground = "#ffffff"
+    highlight = "#ffb4ab"

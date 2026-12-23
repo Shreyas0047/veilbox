@@ -1,0 +1,22 @@
+schema_version: 1
+kind: profile
+metadata:
+  name: vibe-coder
+  display_name: "Vibe Coder"
+  description: "AI-native builder with val-niri desktop, VS Code, Zen, Ollama, MCPs, and veil box sandboxes"
+spec:
+  recommended_capabilities:
+    - terminal
+    - editor
+    - git
+    - container
+    - runtimes
+    - ai
+    - cloud
+  optional_capabilities:
+    - networking
+    - security
+  workspace_preferences:
+    terminal: kitty
+    editor: code
+    shell: bash

@@ -2,7 +2,7 @@ schema_version: 1
 kind: capability
 metadata:
   name: container
-  display_name: "Container"
+  display_name: "Container & Sandboxes"
   domain: Core
   tier: implemented
 spec:
@@ -14,6 +14,7 @@ spec:
   packages:
     - podman
     - podman-docker
+    - podman-compose
     - buildah
     - skopeo
-  description: "Container runtime and management tooling"
+  description: "Rootless Podman, Docker CLI drop-in, and sandbox runtime for veil box"

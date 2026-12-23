@@ -1,0 +1,23 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: runtimes
+  display_name: "Language Runtimes"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - runtimes
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - python3
+    - python3-pip
+    - uv
+    - nodejs
+    - npm
+    - rust
+    - cargo
+    - golang
+  description: "Python (pip + uv), Node.js (npm), Rust (cargo), and Go toolchains"

@@ -1,0 +1,25 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: networking
+  display_name: "Networking & SRE Diagnostics"
+  domain: Core
+  tier: implemented
+spec:
+  provides:
+    - networking
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - bind-utils
+    - tcpdump
+    - mtr
+    - nmap
+    - nmap-ncat
+    - socat
+    - iperf3
+    - wireguard-tools
+    - whois
+    - httpie
+  description: "Network diagnostics, packet inspection, DNS, and tunnel tooling for SREs"

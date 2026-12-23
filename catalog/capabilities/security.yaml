@@ -1,0 +1,20 @@
+schema_version: 1
+kind: capability
+metadata:
+  name: security
+  display_name: "Security & Secrets"
+  domain: Security
+  tier: implemented
+spec:
+  provides:
+    - security
+  requires: []
+  conflicts: []
+  rpm_payload: true
+  packages:
+    - age
+    - gnupg2
+    - openssl
+    - pass
+    - lynis
+  description: "Encryption, secrets management, TLS inspection, and host security auditing"

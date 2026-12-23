@@ -12,19 +12,19 @@ import (
 func TestCatalogAllObjectsLoaded(t *testing.T) {
 	c := loadCommittedCatalog(t)
 
-	if len(c.Profiles) != 5 {
-		t.Fatalf("expected 5 profiles, got %d", len(c.Profiles))
+	if len(c.Profiles) != 6 {
+		t.Fatalf("expected 6 profiles, got %d", len(c.Profiles))
 	}
-	for _, name := range []string{"cloud-engineer", "developer", "devops", "platform-engineer", "sre"} {
+	for _, name := range []string{"vibe-coder", "cloud-engineer", "developer", "devops", "platform-engineer", "sre"} {
 		if _, ok := c.Profiles[name]; !ok {
 			t.Errorf("missing profile %q", name)
 		}
 	}
 
-	if len(c.Capabilities) != 8 {
-		t.Fatalf("expected 8 capabilities, got %d", len(c.Capabilities))
+	if len(c.Capabilities) != 12 {
+		t.Fatalf("expected 12 capabilities, got %d", len(c.Capabilities))
 	}
-	for _, name := range []string{"terminal", "editor", "git", "container", "cloud", "kubernetes", "iac", "observability"} {
+	for _, name := range []string{"terminal", "editor", "git", "container", "cloud", "kubernetes", "iac", "observability", "networking", "security", "runtimes", "ai"} {
 		if _, ok := c.Capabilities[name]; !ok {
 			t.Errorf("missing capability %q", name)
 		}
@@ -40,18 +40,18 @@ func TestCatalogAllObjectsLoaded(t *testing.T) {
 	}
 }
 
-// TestCatalogCloudPlanned verifies cloud is planned and has no RPM payload.
-func TestCatalogCloudPlanned(t *testing.T) {
+// TestCatalogCloudImplemented verifies cloud is implemented and has RPM payloads.
+func TestCatalogCloudImplemented(t *testing.T) {
 	c := loadCommittedCatalog(t)
 	cloud := c.Capabilities["cloud"]
 	if cloud == nil {
 		t.Fatal("missing cloud capability")
 	}
-	if !cloud.IsPlanned() {
-		t.Error("cloud must be tier=planned")
+	if cloud.IsPlanned() {
+		t.Error("cloud must be tier=implemented")
 	}
-	if cloud.Spec.RpmPayload {
-		t.Error("cloud must have rpm_payload=false")
+	if !cloud.Spec.RpmPayload {
+		t.Error("cloud must have rpm_payload=true")
 	}
 }
 

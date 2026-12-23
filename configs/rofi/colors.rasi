@@ -1,0 +1,12 @@
+* {
+    primary: #a3c9fe;
+    on-primary: #003058;
+    secondary: #bbc7db;
+    tertiary: #d8bde3;
+    error: #ffb4ab;
+    surface: #111418;
+    surface-dim: #111418E6;
+    on-surface: #e1e2e8;
+    on-surface-variant: #8d9199;
+    outline: #8d9199;
+}
