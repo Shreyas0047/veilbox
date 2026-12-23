@@ -1,4 +1,4 @@
-# Veilbox DevOps Starship Prompt Configuration
+# Veilbox Starship Prompt Configuration
 
 format = """
 $username\

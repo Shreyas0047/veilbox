@@ -120,7 +120,7 @@ a chosen set) are evaluated by `internal/compat`, not during catalog load.
 
 ### Locked objects
 
-- **Profiles (5):** cloud-engineer, developer, devops, platform-engineer, sre
+- **Profiles (5):** cloud-engineer, developer, platform-engineer, sre, vibe-coder
 - **Capabilities (5):** terminal, editor, git, container, cloud
   - `cloud` is `planned` and has `rpm_payload: false` (no RPM, no install).
 - **Environments (2):** niri-desktop (niri/noctalia), labwc-minimal

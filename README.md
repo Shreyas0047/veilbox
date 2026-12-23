@@ -34,7 +34,7 @@
 
 **Veilbox** is an opinionated, Fedora-based Linux workstation built for **vibe coders and AI-native builders**.
 
-Most developer distros target senior DevOps engineers who already spend 10 minutes scripting their own `kubectl` setup. Meanwhile, AI-first builders hit constant friction: conflicting Python/Node versions, broken MCP JSON configs, agents running risky commands directly on the host OS, and bloated desktop environments eating RAM before a single local LLM or dev server starts.
+Most developer distros target senior infrastructure engineers who already script their own setup in 10 minutes. Meanwhile, AI-first builders hit constant friction: conflicting Python/Node versions, broken MCP JSON configs, agents running risky commands directly on the host OS, and bloated desktop environments eating RAM before a single local LLM or dev server starts.
 
 Veilbox solves this out of the box:
 - **Minimalist Niri Aesthetic:** Clean Niri scrollable tiling + Waybar + Kitty + Rofi + Dunst + Yazi/Thunar + dynamic `swww` & `matugen` wallpaper theming.

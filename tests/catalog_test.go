@@ -12,10 +12,10 @@ import (
 func TestCatalogAllObjectsLoaded(t *testing.T) {
 	c := loadCommittedCatalog(t)
 
-	if len(c.Profiles) != 6 {
-		t.Fatalf("expected 6 profiles, got %d", len(c.Profiles))
+	if len(c.Profiles) != 5 {
+		t.Fatalf("expected 5 profiles, got %d", len(c.Profiles))
 	}
-	for _, name := range []string{"vibe-coder", "cloud-engineer", "developer", "devops", "platform-engineer", "sre"} {
+	for _, name := range []string{"vibe-coder", "cloud-engineer", "developer", "platform-engineer", "sre"} {
 		if _, ok := c.Profiles[name]; !ok {
 			t.Errorf("missing profile %q", name)
 		}

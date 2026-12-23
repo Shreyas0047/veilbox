@@ -28,7 +28,7 @@ func buildTestCatalog(t *testing.T) string {
 	profiles := map[string][]string{
 		"cloud-engineer":    {"terminal", "git", "container", "cloud"},
 		"developer":         {"terminal", "editor", "git", "container"},
-		"devops":            {"terminal", "editor", "git", "container", "cloud"},
+		"vibe-coder":        {"terminal", "editor", "git", "container", "cloud"},
 		"platform-engineer": {"terminal", "git", "container", "cloud"},
 		"sre":               {"terminal", "git", "container", "cloud"},
 	}

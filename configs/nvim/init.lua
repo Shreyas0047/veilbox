@@ -1,6 +1,6 @@
 -- ===================================================================
--- Veilbox Linux — DevOps Neovim Configuration (Tokyo Night)
--- Ultra-fast, zero-bloat, keyboard-driven workstation for DevOps & SRE
+-- Veilbox Linux — Neovim Configuration
+-- Ultra-fast, zero-bloat, keyboard-driven editor fallback
 -- ===================================================================
 
 local opt = vim.opt
@@ -88,7 +88,7 @@ hl("PmenuSel", { fg = tokyo.bg, bg = tokyo.blue, bold = true })
 hl("Search", { fg = tokyo.bg, bg = tokyo.cyan })
 hl("IncSearch", { fg = tokyo.bg, bg = tokyo.orange })
 
--- 6. DevOps Filetype Detection
+-- 6. Project & Config Filetype Detection
 vim.filetype.add({
   extension = {
     tf = "terraform",
@@ -125,7 +125,7 @@ vim.diagnostic.config({
   severity_sort = true,
 })
 
--- 8. Essential Keybindings for DevOps
+-- 8. Essential Editor Keybindings
 local map = vim.keymap.set
 
 -- Quick save & quit
