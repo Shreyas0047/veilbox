@@ -61,6 +61,28 @@ func TestBuildCreateArgs(t *testing.T) {
 	}
 }
 
+func TestStackImage(t *testing.T) {
+	cases := map[string]string{
+		"":          DefaultImage,
+		"node":      "docker.io/library/node:22-bookworm",
+		"python-ai": "docker.io/library/python:3.12-slim",
+		"rust":      "docker.io/library/rust:1-slim",
+		"go":        "docker.io/library/golang:1.24-bookworm",
+	}
+	for stack, want := range cases {
+		got, err := StackImage(stack)
+		if err != nil {
+			t.Fatalf("StackImage(%q): %v", stack, err)
+		}
+		if got != want {
+			t.Errorf("StackImage(%q) = %q, want %q", stack, got, want)
+		}
+	}
+	if _, err := StackImage("cobol"); err == nil {
+		t.Fatal("expected error for unknown stack")
+	}
+}
+
 func TestManagerCreateDryRunAndRemove(t *testing.T) {
 	mr := &mockRunner{out: "veilbox-demo"}
 	mgr := &Manager{Bin: "podman", Runner: mr}

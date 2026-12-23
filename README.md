@@ -99,8 +99,11 @@ sudo ./veil onboard
 # Run diagnostics across desktop, runtimes, AI tools, and dotfiles
 ./veil doctor
 
-# Spin up an isolated rootless Podman sandbox for an AI agent
-./veil box create my-app -p 3000:3000
+# Configure AI provider keys & Ollama endpoint (~/.config/veilbox/ai.env)
+./veil auth
+
+# Spin up an isolated rootless Podman sandbox with a stack preset
+./veil box create my-app --stack node -p 3000:3000
 ./veil box enter my-app
 ./veil box list
 ./veil box rm my-app

@@ -54,8 +54,27 @@ type CreateOptions struct {
 	Name      string
 	Workspace string
 	Image     string
+	Stack     string
 	Ports     []string
 	DryRun    bool
+}
+
+// StackImage maps a friendly stack preset name to a container image.
+func StackImage(stack string) (string, error) {
+	switch strings.ToLower(strings.TrimSpace(stack)) {
+	case "", "fedora":
+		return DefaultImage, nil
+	case "node", "nextjs", "web":
+		return "docker.io/library/node:22-bookworm", nil
+	case "python", "python-ai", "ai":
+		return "docker.io/library/python:3.12-slim", nil
+	case "rust":
+		return "docker.io/library/rust:1-slim", nil
+	case "go", "golang":
+		return "docker.io/library/golang:1.24-bookworm", nil
+	default:
+		return "", fmt.Errorf("unknown stack %q (supported: fedora, node, python-ai, rust, go)", stack)
+	}
 }
 
 // Manager orchestrates veil box containers via a Runner.
@@ -108,7 +127,11 @@ func BuildCreateArgs(opts CreateOptions) ([]string, error) {
 
 	img := opts.Image
 	if img == "" {
-		img = DefaultImage
+		var err error
+		img, err = StackImage(opts.Stack)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	args := []string{

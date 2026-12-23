@@ -171,14 +171,20 @@ if [ -d /veilbox ]; then
         mkdir -p "$HOME_ROOT/.config/btop/themes"
         cp -r /veilbox/configs/btop/* "$HOME_ROOT/.config/btop/themes/" 2>/dev/null || true
         cp /veilbox/configs/starship/starship.toml "$HOME_ROOT/.config/starship.toml"
-        mkdir -p "$HOME_ROOT/.config/veilbox"
+        mkdir -p "$HOME_ROOT/.config/veilbox" "$HOME_ROOT/.config/Code/User"
         cp -r /veilbox/configs/mcp/* "$HOME_ROOT/.config/veilbox/"
+        cp -r /veilbox/configs/vscode/* "$HOME_ROOT/.config/Code/User/"
         cp -r /veilbox/configs/skills/* "$HOME_ROOT/.agents/skills/"
         cp -r /veilbox/configs/scripts/* "$HOME_ROOT/.local/bin/"
         chmod +x "$HOME_ROOT/.local/bin/"* "$HOME_ROOT/.config/waybar/scripts/"* 2>/dev/null || true
         cat /veilbox/configs/bash/veilbox.bashrc >> "$HOME_ROOT/.bashrc"
     done
     chown -R veilbox:veilbox /home/veilbox
+
+    # Pre-install curated VS Code extensions for veilbox user
+    for ext in ms-python.python rust-lang.rust-analyzer golang.go esbenp.prettier-vscode dbaeumer.vscode-eslint Continue.continue; do
+        su - veilbox -c "code --install-extension $ext --force" || true
+    done
 fi
 
 # Auto-login tty1 into Niri

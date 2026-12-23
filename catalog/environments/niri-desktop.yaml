@@ -47,4 +47,4 @@ spec:
     notification: dunst
     launcher: rofi
   identity_assets:
-    wallpaper: /usr/share/veilbox/wallpapers/veilbox-midnight.svg
+    wallpaper: /usr/share/veilbox/wallpapers/veilbox-obsidian-blue.png
