@@ -219,7 +219,7 @@
 
     <g class="mono" fill="#536D78" font-size="8" letter-spacing="1.2">
       <text x="73" y="397">DEBIAN TRIXIE / AMD64</text>
-      <text x="1127" y="397" text-anchor="end">NIRI + NOCTALIA / CONTAINER NATIVE</text>
+      <text x="1127" y="397" text-anchor="end">NIRI + WAYBAR / AI-NATIVE SANDBOXES</text>
     </g>
   </g>
 

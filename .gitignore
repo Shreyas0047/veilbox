@@ -1,6 +1,5 @@
 # Veilbox CLI binary
 /veil
-veil
 *.test
 
 # Veilbox v2 - Live ISO build artifacts
