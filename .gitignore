@@ -46,7 +46,6 @@ config/package-lists/live.list.chroot
 /net/
 /rust/
 /samples/
-/scripts/
 /security/
 /sound/
 /tools/

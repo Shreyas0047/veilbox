@@ -33,15 +33,17 @@ jobs:
             -v "$GITHUB_WORKSPACE/output:/output:z" \
             registry.fedoraproject.org/fedora:41 \
             bash -c "
-              dnf install -y lorax livemedia-creator && \
+              dnf install -y lorax anaconda-tui && \
+              rm -rf /output/build && \
               livemedia-creator \
                 --make-iso \
                 --no-virt \
                 --ks=/veilbox/kickstart/veilbox.ks \
-                --resultdir=/output \
+                --resultdir=/output/build \
                 --project='Veilbox' \
                 --releasever=41 \
-                --volid='Veilbox-1'
+                --volid='Veilbox-1' && \
+              mv /output/build/*.iso /output/veilbox-1.0-x86_64.iso
             "
 
       - name: Upload ISO Artifact
