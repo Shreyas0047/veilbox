@@ -25,6 +25,9 @@ echo "$WALLPAPER" > "$STATE_FILE"
 
 if command -v swww &>/dev/null; then
     swww img "$WALLPAPER" --transition-type center --transition-fps 60 &
+elif command -v swaybg &>/dev/null; then
+    pkill swaybg 2>/dev/null || true
+    swaybg -i "$WALLPAPER" -m fill &
 fi
 
 if command -v matugen &>/dev/null && [[ "$WALLPAPER" != *.svg ]]; then

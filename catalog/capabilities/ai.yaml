@@ -11,7 +11,6 @@ spec:
   requires:
     - runtimes
   conflicts: []
-  rpm_payload: true
-  packages:
-    - ollama
+  rpm_payload: false
+  packages: []
   description: "Local Ollama LLM runtime, AI coding CLIs, MCP servers, and isolated Python AI environment"

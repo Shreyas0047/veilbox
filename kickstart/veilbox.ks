@@ -40,7 +40,6 @@ waybar
 kitty
 rofi-wayland
 dunst
-yazi
 thunar
 papirus-icon-theme
 jetbrains-mono-fonts
@@ -55,7 +54,7 @@ NetworkManager-wifi
 network-manager-applet
 bluez
 blueman
-polkit-gnome
+lxpolkit
 brightnessctl
 playerctl
 xorg-x11-server-Xwayland
@@ -63,9 +62,9 @@ mesa-dri-drivers
 mesa-vulkan-drivers
 vulkan-loader
 wl-clipboard
-cliphist
 grim
 slurp
+swaybg
 flatpak
 
 # Editors, Languages, Containers & CLI Glue
@@ -88,7 +87,7 @@ python3
 python3-pip
 uv
 nodejs
-npm
+nodejs-npm
 rust
 cargo
 golang
@@ -98,7 +97,8 @@ podman-compose
 buildah
 skopeo
 curl
-wget
+wget2
+unzip
 
 %end
 
@@ -125,8 +125,21 @@ uv venv /opt/veilbox/ai-venv
 uv pip install --python /opt/veilbox/ai-venv/bin/python \
     mcp openai anthropic httpx pydantic fastapi uvicorn numpy pandas || true
 
-# Install static productivity tools (starship, lazygit, lazydocker)
+# Install static productivity tools (starship, lazygit, lazydocker, cliphist, yazi, swww, matugen)
 curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b /usr/local/bin || true
+GOBIN=/usr/local/bin go install go.senan.xyz/cliphist@latest || true
+
+YAZI_VER=$(curl -s "https://api.github.com/repos/sxyazi/yazi/releases/latest" | grep -Po '"tag_name": *"v\K[^"]*' || true)
+if [ -n "$YAZI_VER" ]; then
+    curl -fsSL "https://github.com/sxyazi/yazi/releases/download/v${YAZI_VER}/yazi-x86_64-unknown-linux-gnu.zip" -o /tmp/yazi.zip
+    unzip -q /tmp/yazi.zip -d /tmp/yazi && install -m 0755 /tmp/yazi/yazi-*/yazi /usr/local/bin/yazi && rm -rf /tmp/yazi.zip /tmp/yazi
+fi
+
+MATUGEN_VER=$(curl -s "https://api.github.com/repos/InioX/matugen/releases/latest" | grep -Po '"tag_name": *"v\K[^"]*' || true)
+if [ -n "$MATUGEN_VER" ]; then
+    curl -fsSL "https://github.com/InioX/matugen/releases/download/v${MATUGEN_VER}/matugen-${MATUGEN_VER}-x86_64.tar.gz" -o /tmp/matugen.tar.gz
+    tar -xzf /tmp/matugen.tar.gz -C /tmp matugen && install -m 0755 /tmp/matugen /usr/local/bin/matugen && rm -f /tmp/matugen.tar.gz /tmp/matugen
+fi
 
 LAZYGIT_VER=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": *"v\K[^"]*' || true)
 if [ -n "$LAZYGIT_VER" ]; then

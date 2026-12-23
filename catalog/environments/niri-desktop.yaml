@@ -14,18 +14,17 @@ spec:
     - waybar
     - rofi-wayland
     - dunst
-    - yazi
     - thunar
     - papirus-icon-theme
     - jetbrains-mono-fonts
     - grim
     - slurp
     - wl-clipboard
-    - cliphist
     - pavucontrol
     - blueman
     - network-manager-applet
-    - polkit-gnome
+    - lxpolkit
+    - swaybg
     - brightnessctl
     - playerctl
     - pipewire

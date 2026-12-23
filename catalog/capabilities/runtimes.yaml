@@ -16,7 +16,7 @@ spec:
     - python3-pip
     - uv
     - nodejs
-    - npm
+    - nodejs-npm
     - rust
     - cargo
     - golang
