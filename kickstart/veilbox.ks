@@ -1,5 +1,5 @@
 # Veilbox Linux — AI-Native & Vibe-Coder Fedora Live ISO Kickstart
-# Target: Fedora 41/42 x86_64 with val-niri Aesthetic, VS Code, Zen, Ollama & veil box
+# Target: Fedora 41/42 x86_64 with Minimalist Niri Aesthetic, VS Code, Zen, Ollama & veil box
 
 lang en_US.UTF-8
 keyboard us
@@ -34,7 +34,7 @@ grub2-pc
 shim-x64
 linux-firmware
 
-# val-niri Wayland Desktop & Daily-Driver Hardware
+# Niri Wayland Desktop & Daily-Driver Hardware
 niri
 waybar
 kitty
@@ -140,7 +140,7 @@ if [ -n "$LAZYDOCKER_VER" ]; then
     tar -xzf /tmp/lzd.tar.gz -C /tmp lazydocker && install -m 0755 /tmp/lazydocker /usr/local/bin/lazydocker && rm -f /tmp/lzd.tar.gz /tmp/lazydocker
 fi
 
-# Deploy val-niri dotfiles, MCPs, skills & wallpapers into /etc/skel and /home/veilbox
+# Deploy Veilbox dotfiles, MCPs, skills & wallpapers into /etc/skel and /home/veilbox
 if [ -d /veilbox ]; then
     install -m 0755 /veilbox/veil /usr/local/bin/veil || true
     mkdir -p /usr/share/veilbox/wallpapers

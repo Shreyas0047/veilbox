@@ -2,7 +2,7 @@ schema_version: 1
 kind: environment
 metadata:
   name: niri-desktop
-  display_name: "Niri Desktop (val-niri)"
+  display_name: "Niri Desktop"
   description: "Niri compositor with Waybar, Kitty, Rofi, Dunst, Yazi, Thunar, and dynamic Matugen theming"
 spec:
   compositor: niri

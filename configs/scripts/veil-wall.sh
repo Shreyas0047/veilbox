@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Veilbox Dynamic Wallpaper & Material Theme Switcher (adapted from val-niri)
+# Veilbox Dynamic Wallpaper & Material Theme Switcher
 
 WALLPAPER_DIR="${HOME}/Pictures/Wallpapers"
 FALLBACK_DIR="/usr/share/veilbox/wallpapers"

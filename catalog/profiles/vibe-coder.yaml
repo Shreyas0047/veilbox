@@ -3,7 +3,7 @@ kind: profile
 metadata:
   name: vibe-coder
   display_name: "Vibe Coder"
-  description: "AI-native builder with val-niri desktop, VS Code, Zen, Ollama, MCPs, and veil box sandboxes"
+  description: "AI-native builder with Niri desktop, VS Code, Zen, Ollama, MCPs, and veil box sandboxes"
 spec:
   recommended_capabilities:
     - terminal

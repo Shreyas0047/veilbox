@@ -41,7 +41,7 @@ window#waybar {
     color: @subtext;
 }
 
-/* ===== WORKSPACES (val-niri style) ===== */
+/* ===== WORKSPACES ===== */
 #workspaces {
     border-radius: 0px;
 }

@@ -4,7 +4,7 @@
 
   <h1>Veilbox Linux</h1>
 
-  <p><strong>The AI-Native, Vibe-Coder Fedora Distribution — Styled with <code>val-niri</code> Aesthetics & Isolated Project Sandboxes</strong></p>
+  <p><strong>The AI-Native, Vibe-Coder Fedora Distribution — Minimalist Niri Aesthetics & Isolated Project Sandboxes</strong></p>
 
   <p>
     <a href="https://github.com/Shreyas0047/veilbox/actions/workflows/ci.yml">
@@ -13,7 +13,7 @@
     <a href="#-getting-started">
       <img alt="Base Fedora" src="https://img.shields.io/badge/Base-Fedora%2041-51A2DA?style=for-the-badge&logo=fedora">
     </a>
-    <a href="#-visual-identity-val-niri">
+    <a href="#-visual-identity">
       <img alt="Compositor Niri" src="https://img.shields.io/badge/Compositor-Niri%20Wayland-6A0DAD?style=for-the-badge">
     </a>
     <a href="#-ai-mcp--vibe-coder-stack">
@@ -37,16 +37,16 @@
 Most developer distros target senior DevOps engineers who already spend 10 minutes scripting their own `kubectl` setup. Meanwhile, AI-first builders hit constant friction: conflicting Python/Node versions, broken MCP JSON configs, agents running risky commands directly on the host OS, and bloated desktop environments eating RAM before a single local LLM or dev server starts.
 
 Veilbox solves this out of the box:
-- **Minimalist [`val-niri`](https://github.com/revaljonathan/val-niri) Aesthetic:** Clean Niri scrollable tiling + Waybar + Kitty + Rofi + Dunst + Yazi/Thunar + dynamic `swww` & `matugen` wallpaper theming.
+- **Minimalist Niri Aesthetic:** Clean Niri scrollable tiling + Waybar + Kitty + Rofi + Dunst + Yazi/Thunar + dynamic `swww` & `matugen` wallpaper theming.
 - **Pre-Wired AI & MCP Stack:** **Ollama**, **Claude Code**, **Codex**, **OpenCode**, **VS Code**, **Zen Browser**, pre-configured MCP servers (`context7`, `playwright`, `filesystem`, `git`), and curated agent skills.
 - **Safe Agent Sandboxes (`veil box`):** Rootless Podman project boxes that mount your workspace safely so AI coding agents can build and test without breaking your host OS.
 - **Daily-Driver Ready:** PipeWire audio (`pavucontrol`), NetworkManager Wi-Fi, BlueZ/Blueman Bluetooth, Mesa/Vulkan graphics, `grim`/`slurp` screenshots, and `cliphist` clipboard history.
 
 ---
 
-## 🎨 Visual Identity (`val-niri`)
+## 🎨 Visual Identity
 
-Veilbox adapts the minimalist, sharp-edged aesthetic of [`revaljonathan/val-niri`](https://github.com/revaljonathan/val-niri) onto Fedora:
+Veilbox ships a minimalist, sharp-edged Wayland desktop built natively on Fedora:
 
 | Component | Tool | Role |
 |---|---|---|
@@ -145,7 +145,7 @@ veilbox/
 ├── cmd/veil/           # `veil` CLI (onboard, install, box, doctor, status, plan)
 ├── internal/           # Go subsystems (box, catalog, compat, config, dnf, domain, hooks, plan, state)
 ├── catalog/            # Declarative YAML manifests (profiles, capabilities, environments)
-├── configs/            # val-niri dotfiles, Waybar HUD, Matugen templates, MCPs, skills, scripts
+├── configs/            # Niri, Waybar HUD, Kitty, Rofi, Matugen templates, MCPs, skills, scripts
 ├── branding/           # Wallpapers & visual assets
 ├── kickstart/          # Fedora Live ISO Kickstart (veilbox.ks)
 ├── scripts/            # ISO build script (build-iso.sh)

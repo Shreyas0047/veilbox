@@ -1,5 +1,5 @@
 binds {
-    // --- Core Veilbox / val-niri Shortcuts ---
+    // --- Core Veilbox Shortcuts ---
     Mod+Return { spawn "kitty"; }
     Mod+D { spawn "rofi" "-show" "drun"; }
     Mod+V { spawn "sh" "-c" "~/.local/bin/veil-cliphist.sh"; }
